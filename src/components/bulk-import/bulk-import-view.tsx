@@ -626,6 +626,13 @@ export default function BulkImportView() {
 
     try {
       const uploadFile = (await buildUploadFile()) ?? file;
+      const uploadCheck = validateImportFile(uploadFile);
+      if (!uploadCheck.ok) {
+        setSubmitError(uploadCheck.message);
+        setStatus('error');
+        setImportProgress((s) => ({ ...s, phase: 'error' }));
+        return;
+      }
       const response = await bulkImportOutages(uploadFile, {
         signal: controller.signal,
         onProgress: (pct) => {
