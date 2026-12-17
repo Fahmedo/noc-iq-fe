@@ -120,6 +120,7 @@ export default function OutagesPageClient({ data, onRefresh }: Props) {
     data: outageResponse,
     isLoading: isOutagesLoading,
     error: outagesError,
+    refetch: refetchOutages,
   } = useQuery({
     queryKey: queryKeys.outages.list({ scope: 'queue' }),
     queryFn: fetchOutageQueue,
@@ -568,14 +569,23 @@ export default function OutagesPageClient({ data, onRefresh }: Props) {
       </div>
 
         {outagesError ? (
-          <p
+          <div
             role="alert"
-            className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
           >
-            {outagesError instanceof Error
-              ? outagesError.message
-              : 'Failed to load outages.'}
-          </p>
+            <span>
+              {outagesError instanceof Error
+                ? outagesError.message
+                : 'Failed to load outages.'}
+            </span>
+            <button
+              type="button"
+              onClick={() => void refetchOutages()}
+              className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
+            >
+              Retry
+            </button>
+          </div>
         ) : null}
         {isOutagesLoading ? (
           <p role="status" className="text-sm text-slate-500">
