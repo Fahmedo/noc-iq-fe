@@ -33,6 +33,7 @@ import {
   PaginationEllipsis,
 } from '@/components/ui/pagination';
 import { queryKeys } from '@/lib/queryKeys';
+import { formatAbsoluteDate } from '@/lib/time';
 import { formatTotal, summarizePayments } from '@/lib/paymentTotals';
 import PaymentAssetBadge from '@/components/payments/PaymentAssetBadge';
 import { useWalletStore } from '@/store/walletStore';
@@ -619,9 +620,7 @@ export function PaymentsView() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                               <span>
-                                {new Date(
-                                  payment.createdAt
-                                ).toLocaleDateString()}
+                                {formatAbsoluteDate(payment.createdAt)}
                               </span>
                       {isSlow && (
                         <span
@@ -746,7 +745,7 @@ export function PaymentsView() {
             </div>
             <div className="space-y-1 text-xs text-gray-600">
               <p>Type: <span className="font-medium text-gray-800">{payment.type}</span></p>
-              <p>Date: {new Date(payment.createdAt).toLocaleDateString()}</p>
+              <p>Date: {formatAbsoluteDate(payment.createdAt)}</p>
               {payment.transactionHash && (
                 <div className="pt-2">
                   <a

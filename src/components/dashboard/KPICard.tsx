@@ -1,5 +1,6 @@
 import React from 'react';
 import type { KPIConfidence } from '@/services/analytics';
+import { SkeletonMetricCard, SkeletonStatus } from '@/components/ui/skeleton';
 
 import MetricDefinitionTip from './MetricDefinitionTip';
 
@@ -13,6 +14,8 @@ interface KPICardProps {
   actionLabel?: string;
   /** Precise definition of how the metric is computed (#1017). */
   definition?: string;
+  /** Show skeleton placeholder while metrics fetch. */
+  loading?: boolean;
 }
 
 const highlightMap: Record<string, string> = {
@@ -38,7 +41,16 @@ const KPICard: React.FC<KPICardProps> = ({
   onClick,
   actionLabel,
   definition,
+  loading = false,
 }) => {
+  if (loading) {
+    return (
+      <SkeletonStatus label={`Loading ${title}`}>
+        <SkeletonMetricCard highlight={highlight} />
+      </SkeletonStatus>
+    );
+  }
+
   const interactive = typeof onClick === 'function';
 
   return (
