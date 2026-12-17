@@ -952,7 +952,13 @@ export default function BulkImportView() {
               />
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-gray-500">
+              <span
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                data-testid="bulk-import-progress-status"
+                className="text-xs text-gray-500"
+              >
                 {progress}% uploaded
               </span>
               <button
