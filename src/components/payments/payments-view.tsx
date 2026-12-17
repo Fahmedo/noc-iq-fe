@@ -13,6 +13,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { getPaymentStatusTooltip } from '@/lib/paymentStatusTooltip';
+import { formatTimestamp } from '@/lib/time';
 import { useQuery } from '@tanstack/react-query';
 import { PaymentDetailDrawer } from './payment-detail-drawer';
 
@@ -620,7 +621,7 @@ export function PaymentsView() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                               <span>
-                                {formatAbsoluteDate(payment.createdAt)}
+                                {formatTimestamp(payment.createdAt)}
                               </span>
                       {isSlow && (
                         <span
@@ -745,7 +746,7 @@ export function PaymentsView() {
             </div>
             <div className="space-y-1 text-xs text-gray-600">
               <p>Type: <span className="font-medium text-gray-800">{payment.type}</span></p>
-              <p>Date: {formatAbsoluteDate(payment.createdAt)}</p>
+              <p>Date: {formatTimestamp(payment.createdAt)}</p>
               {payment.transactionHash && (
                 <div className="pt-2">
                   <a

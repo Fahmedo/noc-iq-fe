@@ -67,21 +67,13 @@ const Navigation = () => {
   }, []);
 
   useEffect(() => {
-    if (collapsed) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && shouldAutoCollapse(window.innerWidth)) {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         setCollapsed(true);
-        toggleRef.current?.focus();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [collapsed]);
-
-  const handleNavLinkClick = useCallback(() => {
-    if (shouldAutoCollapse(window.innerWidth)) {
-      setCollapsed(true);
-    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const toggleCollapsed = useCallback(() => {
